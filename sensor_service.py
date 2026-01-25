@@ -2,6 +2,7 @@ import serial
 import time
 import os
 import logging
+import requests  # Added for Awair
 from logging.handlers import RotatingFileHandler
 
 # --- CONFIGURATION ---
@@ -11,7 +12,13 @@ WATER_FILE_PATH = r"C:\Tools\radiator-temp.sensor"
 ROOM_FILE_PATH = r"C:\Tools\radiator-room.sensor"
 LOG_FILE = r"C:\Tools\sensor_service.log"
 
-# Your specific Piston sensor ID (last 6 chars of the hardware address)
+# Awair Configuration
+AWAIR_IP = "192.168.1.207"  # <--- Verify this is correct
+AWAIR_URL = f"http://{AWAIR_IP}/air-data/latest"
+DEFAULT_ROOM_TEMP = 21.0
+AWAIR_UPDATE_INTERVAL = 60 # Only poll Awair every 60 seconds
+
+# Your specific Piston sensor ID
 WATER_SENSOR_ID = "16035A" 
 
 # --- SETUP LOGGING ---
@@ -20,6 +27,17 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
+
+def get_awair_temp():
+    """Fetches temp from Awair local API with a fallback."""
+    try:
+        response = requests.get(AWAIR_URL, timeout=3)
+        response.raise_for_status()
+        data = response.json()
+        return data.get("temp", DEFAULT_ROOM_TEMP)
+    except Exception as e:
+        logging.warning(f"Could not reach Awair ({e}). Using fail-safe {DEFAULT_ROOM_TEMP}C")
+        return DEFAULT_ROOM_TEMP
 
 def update_sensor_file(file_path, temp_value):
     """Writes to a temp file then renames it to ensure data integrity."""
@@ -32,7 +50,8 @@ def update_sensor_file(file_path, temp_value):
         logging.error(f"Failed to write to {file_path}: {e}")
 
 def main():
-    logging.info("Surgical Sensor Service started.")
+    logging.info("Surgical Sensor Service with Awair integration started.")
+    last_awair_update = 0
     
     while True:
         try:
@@ -41,33 +60,33 @@ def main():
                 ser.reset_input_buffer()
 
                 while True:
+                    # 1. Handle Awair Room Temp (Timed)
+                    current_time = time.time()
+                    if current_time - last_awair_update > AWAIR_UPDATE_INTERVAL:
+                        room_temp = get_awair_temp()
+                        update_sensor_file(ROOM_FILE_PATH, room_temp)
+                        last_awair_update = current_time
+
+                    # 2. Handle Serial Water Temp
                     try:
                         line = ser.readline().decode('utf-8', errors='ignore').strip()
                         
-                        # Skip headers or empty lines
                         if not line or ":" not in line:
                             continue
                         
-                        # Split by comma in case multiple sensors are present
-                        # Example: "16035A:25.500,ABC123:22.100"
                         readings = line.split(',')
-
                         for entry in readings:
                             if ":" in entry:
                                 sensor_id, val_str = entry.split(':')
                                 
-                                # Validate temperature is a real number
-                                float(val_str)
-
-                                # Route to correct file based on ID
+                                # Route Water Sensor to file
                                 if sensor_id == WATER_SENSOR_ID:
+                                    # Validate it's a number before writing
+                                    float(val_str)
                                     update_sensor_file(WATER_FILE_PATH, val_str)
-                                else:
-                                    # If a second sensor appears, it goes to the room file
-                                    update_sensor_file(ROOM_FILE_PATH, val_str)
                                     
                     except ValueError:
-                        continue # Skip malformed lines
+                        continue 
                     except serial.SerialException:
                         logging.warning("Serial connection lost. Reconnecting...")
                         break 
