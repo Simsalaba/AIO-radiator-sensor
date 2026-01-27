@@ -1,0 +1,17 @@
+<Project Sdk="WixToolset.Sdk/6.0.2">
+  <PropertyGroup>
+    <OutputType>Package</OutputType>
+    <Platform>x64</Platform>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <ProductVersion>1.0.4</ProductVersion>
+    <ServiceName>RadiatorSensorService</ServiceName>
+    <ServiceDisplayName>Radiator Sensor Service</ServiceDisplayName>
+    <Manufacturer>Koroshiya</Manufacturer>
+    <PublishDir>..\Radiator.SensorService\bin\Release\net8.0\win-x64\publish\</PublishDir>
+    <DefineConstants>PublishDir=$(PublishDir);ProductVersion=$(ProductVersion);Manufacturer=$(Manufacturer);ServiceName=$(ServiceName);ServiceDisplayName=$(ServiceDisplayName)</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.Util.wixext" Version="6.0.2" />
+  </ItemGroup>
+</Project>
