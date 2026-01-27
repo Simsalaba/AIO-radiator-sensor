@@ -1,0 +1,21 @@
+## Build outputs
+**/bin/
+**/obj/
+
+## Publish outputs
+**/publish/
+
+## WiX outputs
+*.msi
+*.wixpdb
+*.cab
+
+## User/IDE files
+*.user
+*.suo
+*.cache
+*.log
+
+## OS files
+.DS_Store
+Thumbs.db
