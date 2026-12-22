@@ -19,3 +19,6 @@
 ## OS files
 .DS_Store
 Thumbs.db
+
+# Local HWiNFO and sensor capture files in the repository root
+/*.[cC][sS][vV]
