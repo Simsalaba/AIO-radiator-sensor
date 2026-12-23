@@ -59,3 +59,68 @@ Profilerna gäller den här datorns anslutningar och givarfiler under `C:\Tools`
 | [OCCT CPU Normal Steady](docs/cooling/V3-OCCT.md) | 140,2 W och 86,4 °C i median under de sista tre minuterna |
 
 Resultaten bygger på insamlarens logg och HWiNFO med två sekunders intervall. HWiNFO använde svensk lokaltid (UTC+1). Råfilerna finns lokalt. Speltestet gjordes med justerad GPU-kurva i Afterburner och nådde aldrig V2-passets högsta Delta-T. Ljudintrycken är subjektiva.
+
+## V5 Adaptive Quiet · förslag 23 december
+
+[V5 Adaptive Quiet](Fan-control-configs/AIO%20-%20V5%20Adaptive%20Quiet.json) är ett förslag och har inte körts. Filen byggs från V4 med `python-scripts/v5_build.py`. Givare, kalibrering, kanaler och skyddskurvor är oförändrade.
+
+- Radiatorn står på 0 % (cirka 600 RPM) upp till 10,5 °C Delta-T och stiger sedan jämnt till 25 % vid 16 °C. V4 har en platå på 28–29 % följd av ett språng till 61 % vid 17 °C.
+- Pump + VRM går i steg om 30 / 40 / 50 / 60 / 70 % vid 10,9 / 12,7 / 16,4 / 17,9 °C. Hela spelområdet ligger på 50 %.
+- Pump Spike har samma trösklar som V4 men släpper först efter 60 s och 6 °C. Återuppspelning av loggarna gav 16–22 pumpväxlingar per timme under tung CPU-last med V4:s inställning och 8 med V5.
+- Radiatorskyddet på absolut givartemperatur är oförändrat. Vid 23,5 °C intagsluft tar det över vid cirka 16,1 °C Delta-T.
+
+[Simuleringen](docs/cooling/V5-simulering.md) bygger på en modell anpassad till loggarna från 22–23 december, med 0,6 °C medelfel. Uppskattning för spel: cirka 1 070 RPM och 15,6 °C Delta-T, mot 1 206 RPM och 15,1 °C för V4. Värdena är beräknade och ska mätas med War Thunder och OCCT.
+
+Radiatorskyddet läser samma givarfil som Delta-T. Fryser filen fryser båda. CPU-kurvorna skyddar då processorn, men spel med fryst givare ger ingen uppvarvning i någon av profilerna.
+
+Kör om analysen från repots rot.
+
+```powershell
+python .\python-scripts\v5_merge.py .\idle-logs\merged.csv .\kuvert-v1.csv
+python .\python-scripts\v5_model.py .\idle-logs\merged.csv
+python .\python-scripts\v5_sim.py .\idle-logs\merged.csv .\idle-logs\merged-model.json ".\Fan-control-configs\AIO - V5 Adaptive Quiet.json" --replay .\kuvert-v1.csv
+```
+
+## V5.1–V5.4 · mätningar 23 december
+
+V5 kördes och justerades i fyra steg under kvällen. Varje steg är en egen fil och byggs från V4 med `v5_build.py`. V4 och Tystare är orörda.
+
+| Profil | Ändring mot föregående | Byggargument |
+|---|---|---|
+| [V5.1](Fan-control-configs/AIO%20-%20V5.1%20Adaptive%20Quiet%20Pump%2020.json) | Pumpgolv 20 % under 10,9 °C Delta-T | `20` |
+| [V5.2](Fan-control-configs/AIO%20-%20V5.2%20Adaptive%20Quiet%20Guard%2042.json) | Radiatorskyddet flyttat 3 °C upp, 42–46 °C | `20 3` |
+| [V5.3](Fan-control-configs/AIO%20-%20V5.3%20Adaptive%20Quiet%20Flat.json) | Flackare radiatorkurva 15,5–17,5 °C, pumpsteg vid 17,5 och 18,5 °C | `20 3 flat` |
+| [V5.4](Fan-control-configs/AIO%20-%20V5.4%20Adaptive%20Quiet%20CPU.json) | CPU steady flackare och trögare, CPU high börjar vid 88 °C | `20 3 flat cpu` |
+
+V5.4 är aktiv profil sedan 19:35.
+
+### War Thunder, intagsluft 23,6 °C, 77 W CPU, 241–249 W GPU
+
+| Profil | Delta-T | Givare | Radiator | Pump | CCD1 | GPU |
+|---|---|---|---|---|---|---|
+| V5.1 | 16,1 °C | 39,6 °C | 1 189 RPM | 50 % | 63 °C | 66,6 °C |
+| V5.2 | 16,4 °C | 40,1 °C | 1 151 RPM | cirka 54 % | 65 °C | 66,7 °C |
+| V5.3 | 16,3 °C | 39,9 °C | 1 069 RPM | 50 % | 63 °C | 66,3 °C |
+
+- I V5.1 låste radiatorskyddet (start 39 °C) fläktarna på cirka 28 %. Därför flyttades skyddet i V5.2.
+- I V5.2 hamnade jämvikten på pumpens steg vid 16,4–16,5 °C, och pumpen fastnade halvvägs. V5.3 flyttar steget till 17,5 °C.
+- Modellen underskattade Delta-T i spel med cirka 1 °C.
+
+### OCCT CPU, 138–140 W
+
+| Profil | Radiator | Front | Tctl | Längd |
+|---|---|---|---|---|
+| V5.3 | 1 400–2 195 RPM, pendlar | 620–1 530 RPM | 85–87 °C | 4 min |
+| V5.4 | 1 261–1 274 RPM | 523–535 RPM | 85,5–86,0 °C | 3 min, sval start |
+
+V4:s CPU high (0 / 32 / 60 / 100 % vid 84 / 86 / 88 / 90 °C, 1 s upp) låg mitt i arbetsområdet och följde bruset i CCD1. V5.4 har samma slutpunkter (100 % vid 90 respektive 92 °C) men begär mindre under dem. En körning på 10–15 minuter från spelvarm radiator återstår.
+
+### OCCT Power, CPU 142 W och GPU 290 W
+
+OCCT bröt efter 88 sekunder när Tctl nådde 90,2 °C, från sval radiator (givare 34,4 °C). Tctl var 86,5 °C åtta sekunder in i lasten, innan fläktarna reagerat. Vid 142 W ligger processorn cirka 52 °C över givaren, så den når 90 °C när givaren passerar 37–38 °C. Spel håller givaren på 39,9 °C. Begränsningen sitter mellan processor och kylvätska, och testet kan inte användas som godkännandekriterium för fläktprofilen. PPT lämnas på 142 W.
+
+### Övrigt från dagen
+
+- Tomgångseffekten på cirka 39 W är normal för plattformen. Power Supply Idle Control gav ingen mätbar skillnad (38,7 W mot 40,1 W) och ska återställas till Typical Current Idle.
+- Allkärnefrekvens: 4 560 MHz i 7-Zip, cirka 4 400 MHz i OCCT, begränsad av EDC respektive temperatur.
+- `idle-logs/` innehåller systemmätningarna och det sammanslagna underlaget för modellen. Processlistorna och energirapporten sparas inte i repot.

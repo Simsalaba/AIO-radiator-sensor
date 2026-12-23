@@ -22,3 +22,7 @@ Thumbs.db
 
 # Local HWiNFO and sensor capture files in the repository root
 /*.[cC][sS][vV]
+
+# Local captures with machine-specific detail
+/energy-report.html
+/idle-logs/*-process.csv

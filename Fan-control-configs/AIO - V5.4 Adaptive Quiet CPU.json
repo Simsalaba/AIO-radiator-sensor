@@ -1,0 +1,852 @@
+{
+  "__VERSION__": "254",
+  "Sensors": {
+    "AdlxWrapperSettings": {
+      "Enabled": true
+    },
+    "DisabledPlugins": [],
+    "DisableStorageSensors": true,
+    "LibreHardwareMonitorSettings": {
+      "Controller": false,
+      "CPU": true,
+      "EmbeddedEC": true,
+      "GPU": true,
+      "Memory": false,
+      "Motherboard": true,
+      "PSU": false,
+      "Storage": false,
+      "StorageUpdateInterval": "00:01:00",
+      "ZeroRPMOverride": true
+    },
+    "NvAPIWrapperSettings": {
+      "Enabled": true,
+      "ZeroRPMOverride": true
+    }
+  },
+  "Main": {
+    "Controls": [
+      {
+        "Name": "Fan #1",
+        "NickName": "Radiator fans",
+        "Identifier": "/lpc/nct6798d/control/0",
+        "IsHidden": false,
+        "Enable": true,
+        "SelectedFanCurve": {
+          "Name": "V5 radiator max"
+        },
+        "SelectedOffset": 0,
+        "PairedFanSensor": {
+          "Identifier": "/lpc/nct6798d/fan/0"
+        },
+        "SelectedStart": 0,
+        "SelectedStop": 0,
+        "MinimumPercent": 0,
+        "SelectedCommandStepUp": 2,
+        "SelectedCommandStepDown": 2,
+        "ManualControlValue": 100,
+        "ManualControl": false,
+        "ForceApply": false,
+        "Calibration": [
+          [
+            1,
+            600
+          ],
+          [
+            10,
+            734
+          ],
+          [
+            20,
+            987
+          ],
+          [
+            30,
+            1231
+          ],
+          [
+            40,
+            1482
+          ],
+          [
+            50,
+            1734
+          ],
+          [
+            60,
+            1996
+          ],
+          [
+            70,
+            2237
+          ],
+          [
+            80,
+            2497
+          ],
+          [
+            90,
+            2736
+          ],
+          [
+            100,
+            2993
+          ]
+        ]
+      },
+      {
+        "Name": "Fan #2",
+        "NickName": "Pump + VRM",
+        "Identifier": "/lpc/nct6798d/control/1",
+        "IsHidden": false,
+        "Enable": true,
+        "SelectedFanCurve": {
+          "Name": "Pump Logic"
+        },
+        "SelectedOffset": 0,
+        "PairedFanSensor": {
+          "Identifier": "/lpc/nct6798d/fan/1"
+        },
+        "SelectedStart": 0,
+        "SelectedStop": 0,
+        "MinimumPercent": 0,
+        "SelectedCommandStepUp": 30,
+        "SelectedCommandStepDown": 30,
+        "ManualControlValue": 70,
+        "ManualControl": false,
+        "ForceApply": false,
+        "Calibration": [
+          [
+            1,
+            741
+          ],
+          [
+            10,
+            989
+          ],
+          [
+            20,
+            1237
+          ],
+          [
+            30,
+            1486
+          ],
+          [
+            40,
+            1760
+          ],
+          [
+            50,
+            2007
+          ],
+          [
+            60,
+            2256
+          ],
+          [
+            70,
+            2778
+          ],
+          [
+            80,
+            2781
+          ],
+          [
+            100,
+            2784
+          ]
+        ]
+      },
+      {
+        "Name": "Fan #3",
+        "NickName": "Noctua front",
+        "Identifier": "/lpc/nct6798d/control/2",
+        "IsHidden": false,
+        "Enable": true,
+        "SelectedFanCurve": {
+          "Name": "V5 intake max"
+        },
+        "SelectedOffset": 0,
+        "PairedFanSensor": {
+          "Identifier": "/lpc/nct6798d/fan/2"
+        },
+        "SelectedStart": 19,
+        "SelectedStop": 16,
+        "MinimumPercent": 0,
+        "SelectedCommandStepUp": 4,
+        "SelectedCommandStepDown": 3,
+        "ManualControlValue": 100,
+        "ManualControl": false,
+        "ForceApply": false,
+        "Calibration": [
+          [
+            10,
+            0
+          ],
+          [
+            20,
+            286
+          ],
+          [
+            30,
+            457
+          ],
+          [
+            40,
+            604
+          ],
+          [
+            50,
+            761
+          ],
+          [
+            60,
+            907
+          ],
+          [
+            70,
+            1023
+          ],
+          [
+            80,
+            1172
+          ],
+          [
+            90,
+            1308
+          ],
+          [
+            100,
+            1469
+          ]
+        ]
+      },
+      {
+        "Name": "Fan #4",
+        "NickName": "Fan #4",
+        "Identifier": "/lpc/nct6798d/control/3",
+        "IsHidden": true,
+        "Enable": false,
+        "SelectedFanCurve": null,
+        "SelectedOffset": 0,
+        "PairedFanSensor": null,
+        "SelectedStart": 0,
+        "SelectedStop": 0,
+        "MinimumPercent": 0,
+        "SelectedCommandStepUp": 8,
+        "SelectedCommandStepDown": 8,
+        "ManualControlValue": 100,
+        "ManualControl": true,
+        "ForceApply": false,
+        "Calibration": []
+      },
+      {
+        "Name": "Fan #5",
+        "NickName": "Fan #5",
+        "Identifier": "/lpc/nct6798d/control/4",
+        "IsHidden": true,
+        "Enable": false,
+        "SelectedFanCurve": null,
+        "SelectedOffset": 0,
+        "PairedFanSensor": null,
+        "SelectedStart": 0,
+        "SelectedStop": 0,
+        "MinimumPercent": 0,
+        "SelectedCommandStepUp": 8,
+        "SelectedCommandStepDown": 8,
+        "ManualControlValue": 100,
+        "ManualControl": true,
+        "ForceApply": false,
+        "Calibration": []
+      },
+      {
+        "Name": "Fan #6",
+        "NickName": "Fan #6",
+        "Identifier": "/lpc/nct6798d/control/5",
+        "IsHidden": true,
+        "Enable": false,
+        "SelectedFanCurve": null,
+        "SelectedOffset": 0,
+        "PairedFanSensor": null,
+        "SelectedStart": 0,
+        "SelectedStop": 0,
+        "MinimumPercent": 0,
+        "SelectedCommandStepUp": 8,
+        "SelectedCommandStepDown": 8,
+        "ManualControlValue": 50,
+        "ManualControl": false,
+        "ForceApply": false,
+        "Calibration": []
+      },
+      {
+        "Name": "Fan #7",
+        "NickName": "Fan #7",
+        "Identifier": "/lpc/nct6798d/control/6",
+        "IsHidden": true,
+        "Enable": false,
+        "SelectedFanCurve": null,
+        "SelectedOffset": 0,
+        "PairedFanSensor": null,
+        "SelectedStart": 0,
+        "SelectedStop": 0,
+        "MinimumPercent": 0,
+        "SelectedCommandStepUp": 8,
+        "SelectedCommandStepDown": 8,
+        "ManualControlValue": 50,
+        "ManualControl": false,
+        "ForceApply": false,
+        "Calibration": []
+      },
+      {
+        "Name": "Control 1 - NVIDIA GeForce RTX 5070 Ti",
+        "NickName": "Control 1 - NVIDIA GeForce RTX 5070 Ti",
+        "Identifier": "NVApiWrapper/0-GB203-A/control/0",
+        "IsHidden": true,
+        "Enable": false,
+        "SelectedFanCurve": null,
+        "SelectedOffset": 0,
+        "PairedFanSensor": {
+          "Identifier": "NVApiWrapper/0-GB203-A/fan/0"
+        },
+        "SelectedStart": 9,
+        "SelectedStop": 6,
+        "MinimumPercent": 0,
+        "SelectedCommandStepUp": 8,
+        "SelectedCommandStepDown": 8,
+        "ManualControlValue": 50,
+        "ManualControl": false,
+        "ForceApply": false,
+        "Calibration": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            993
+          ],
+          [
+            10,
+            993
+          ],
+          [
+            20,
+            993
+          ],
+          [
+            30,
+            993
+          ],
+          [
+            40,
+            1373
+          ],
+          [
+            50,
+            1755
+          ],
+          [
+            60,
+            2111
+          ],
+          [
+            70,
+            2506
+          ],
+          [
+            80,
+            2873
+          ],
+          [
+            90,
+            3245
+          ],
+          [
+            100,
+            3522
+          ]
+        ]
+      },
+      {
+        "Name": "Control 2 - NVIDIA GeForce RTX 5070 Ti",
+        "NickName": "Control 2 - NVIDIA GeForce RTX 5070 Ti",
+        "Identifier": "NVApiWrapper/0-GB203-A/control/1",
+        "IsHidden": true,
+        "Enable": false,
+        "SelectedFanCurve": null,
+        "SelectedOffset": 0,
+        "PairedFanSensor": {
+          "Identifier": "NVApiWrapper/0-GB203-A/fan/1"
+        },
+        "SelectedStart": 9,
+        "SelectedStop": 6,
+        "MinimumPercent": 0,
+        "SelectedCommandStepUp": 8,
+        "SelectedCommandStepDown": 8,
+        "ManualControlValue": 50,
+        "ManualControl": false,
+        "ForceApply": false,
+        "Calibration": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            984
+          ],
+          [
+            10,
+            992
+          ],
+          [
+            20,
+            992
+          ],
+          [
+            30,
+            992
+          ],
+          [
+            40,
+            1383
+          ],
+          [
+            50,
+            1746
+          ],
+          [
+            60,
+            2119
+          ],
+          [
+            70,
+            2505
+          ],
+          [
+            80,
+            2877
+          ],
+          [
+            90,
+            3236
+          ],
+          [
+            100,
+            3591
+          ]
+        ]
+      }
+    ],
+    "CustomSensors": [
+      {
+        "Name": "Intake Mix",
+        "NickName": "Intake Mix",
+        "Identifier": "Mix/Intake Mix",
+        "IsHidden": false,
+        "AllowMissingSensor": false,
+        "SelectedMixFunction": 1,
+        "SelectedSensors": [
+          {
+            "Identifier": "NVApiWrapper/0-GB203-A/sensor/0"
+          },
+          {
+            "Identifier": "/lpc/nct6798d/temperature/1"
+          }
+        ]
+      },
+      {
+        "Name": "Radiator temp",
+        "NickName": "Radiator temp",
+        "Identifier": "File/Radiator temp",
+        "IsHidden": false,
+        "FileFullName": "C:\\Tools\\radiator-temp.sensor"
+      },
+      {
+        "Name": "Water Delta",
+        "NickName": "Water Delta",
+        "Identifier": "Mix/Water Delta",
+        "IsHidden": false,
+        "AllowMissingSensor": false,
+        "SelectedMixFunction": 4,
+        "SelectedSensors": [
+          {
+            "Identifier": "File/Radiator temp"
+          },
+          {
+            "Identifier": "Mix/Room temp mix"
+          }
+        ]
+      },
+      {
+        "Name": "Air intake temp",
+        "NickName": "Air intake temp",
+        "Identifier": "File/Air intake temp",
+        "IsHidden": false,
+        "FileFullName": "C:\\Tools\\radiator-intake.sensor"
+      },
+      {
+        "Name": "Awair Temp",
+        "NickName": "Awair Temp",
+        "Identifier": "File/Awair Temp",
+        "IsHidden": false,
+        "FileFullName": "C:\\Tools\\radiator-room.sensor"
+      },
+      {
+        "Name": "Room temp mix",
+        "NickName": "Room temp mix",
+        "Identifier": "Mix/Room temp mix",
+        "IsHidden": false,
+        "AllowMissingSensor": false,
+        "SelectedMixFunction": 2,
+        "SelectedSensors": [
+          {
+            "Identifier": "File/Awair Temp"
+          },
+          {
+            "Identifier": "File/Air intake temp"
+          }
+        ]
+      }
+    ],
+    "Fahrenheit": false,
+    "FanCurves": [
+      {
+        "CommandMode": 0,
+        "Name": "Radiator curve",
+        "IsHidden": false,
+        "SelectedTempSource": {
+          "Identifier": "Mix/Water Delta"
+        },
+        "Points": [
+          "10.5,0",
+          "11.5,6",
+          "12.5,12",
+          "13.5,17",
+          "14.5,20",
+          "15.5,22",
+          "16.5,24",
+          "17.5,27",
+          "18,33",
+          "18.5,45",
+          "19,65",
+          "20,84",
+          "22,100"
+        ],
+        "MaximumTemperature": 25,
+        "MinimumTemperature": 0,
+        "MaximumCommand": 100,
+        "HysteresisConfig": {
+          "ResponseTimeUp": 10,
+          "ResponseTimeDown": 45,
+          "HysteresisValueUp": 0.5,
+          "HysteresisValueDown": 0.8,
+          "IgnoreHysteresisAtLimits": true
+        }
+      },
+      {
+        "CommandMode": 0,
+        "Name": "Intake",
+        "IsHidden": false,
+        "SelectedTempSource": {
+          "Identifier": "Mix/Water Delta"
+        },
+        "Points": [
+          "0.3,20",
+          "9,20",
+          "12.5,31.8",
+          "14,47.1",
+          "16.5,47.1",
+          "17.5,65",
+          "18.5,84",
+          "20.4,100"
+        ],
+        "MaximumTemperature": 25,
+        "MinimumTemperature": 0,
+        "MaximumCommand": 100,
+        "HysteresisConfig": {
+          "ResponseTimeUp": 5,
+          "ResponseTimeDown": 25,
+          "HysteresisValueUp": 0.5,
+          "HysteresisValueDown": 0.8,
+          "IgnoreHysteresisAtLimits": false
+        }
+      },
+      {
+        "CommandMode": 0,
+        "Name": "Pump Base",
+        "IsHidden": false,
+        "SelectedTempSource": {
+          "Identifier": "Mix/Water Delta"
+        },
+        "Points": [
+          "10.9,20",
+          "11,40",
+          "12.7,40",
+          "12.8,50",
+          "17.4,50",
+          "17.5,60",
+          "18.4,60",
+          "18.5,70"
+        ],
+        "MaximumTemperature": 30,
+        "MinimumTemperature": 0,
+        "MaximumCommand": 100,
+        "HysteresisConfig": {
+          "ResponseTimeUp": 15,
+          "ResponseTimeDown": 60,
+          "HysteresisValueUp": 0.5,
+          "HysteresisValueDown": 0.8,
+          "IgnoreHysteresisAtLimits": true
+        }
+      },
+      {
+        "CommandMode": 0,
+        "Name": "Pump Spike",
+        "IsHidden": false,
+        "SelectedTempSource": {
+          "Identifier": "/amdcpu/0/temperature/3"
+        },
+        "Points": [
+          "20,0",
+          "79,0",
+          "79.1,50",
+          "84,50",
+          "84.1,70"
+        ],
+        "MaximumTemperature": 120,
+        "MinimumTemperature": 20,
+        "MaximumCommand": 100,
+        "HysteresisConfig": {
+          "ResponseTimeUp": 2,
+          "ResponseTimeDown": 60,
+          "HysteresisValueUp": 2,
+          "HysteresisValueDown": 6,
+          "IgnoreHysteresisAtLimits": false
+        }
+      },
+      {
+        "CommandMode": 0,
+        "Name": "Pump Logic",
+        "IsHidden": false,
+        "SelectedFanCurves": [
+          {
+            "Name": "Pump Base"
+          },
+          {
+            "Name": "Pump Spike"
+          }
+        ],
+        "SelectedMixFunction": 0
+      },
+      {
+        "CommandMode": 0,
+        "Name": "V5 CPU steady",
+        "IsHidden": false,
+        "SelectedTempSource": {
+          "Identifier": "/amdcpu/0/temperature/3"
+        },
+        "Points": [
+          "20,0",
+          "78,0",
+          "80,28",
+          "84,31",
+          "87,35",
+          "89,45",
+          "90.5,70",
+          "92,100"
+        ],
+        "MaximumTemperature": 120,
+        "MinimumTemperature": 20,
+        "MaximumCommand": 100,
+        "HysteresisConfig": {
+          "ResponseTimeUp": 10,
+          "ResponseTimeDown": 30,
+          "HysteresisValueUp": 1,
+          "HysteresisValueDown": 3,
+          "IgnoreHysteresisAtLimits": false
+        }
+      },
+      {
+        "CommandMode": 0,
+        "Name": "V5 CPU high",
+        "IsHidden": false,
+        "SelectedTempSource": {
+          "Identifier": "/amdcpu/0/temperature/3"
+        },
+        "Points": [
+          "20,0",
+          "88,0",
+          "89,50",
+          "90,100"
+        ],
+        "MaximumTemperature": 120,
+        "MinimumTemperature": 20,
+        "MaximumCommand": 100,
+        "HysteresisConfig": {
+          "ResponseTimeUp": 3,
+          "ResponseTimeDown": 15,
+          "HysteresisValueUp": 0,
+          "HysteresisValueDown": 2,
+          "IgnoreHysteresisAtLimits": false
+        }
+      },
+      {
+        "CommandMode": 0,
+        "Name": "V5 radiator high",
+        "IsHidden": false,
+        "SelectedTempSource": {
+          "Identifier": "File/Radiator temp"
+        },
+        "Points": [
+          "20,0",
+          "42,0",
+          "43,35",
+          "44,60",
+          "45,85",
+          "46,100"
+        ],
+        "MaximumTemperature": 120,
+        "MinimumTemperature": 20,
+        "MaximumCommand": 100,
+        "HysteresisConfig": {
+          "ResponseTimeUp": 1,
+          "ResponseTimeDown": 15,
+          "HysteresisValueUp": 0,
+          "HysteresisValueDown": 1,
+          "IgnoreHysteresisAtLimits": false
+        }
+      },
+      {
+        "CommandMode": 0,
+        "Name": "V5 GPU intake",
+        "IsHidden": false,
+        "SelectedTempSource": {
+          "Identifier": "NVApiWrapper/0-GB203-A/sensor/0"
+        },
+        "Points": [
+          "20,0",
+          "70,0",
+          "73,65",
+          "78,100"
+        ],
+        "MaximumTemperature": 120,
+        "MinimumTemperature": 20,
+        "MaximumCommand": 100,
+        "HysteresisConfig": {
+          "ResponseTimeUp": 1,
+          "ResponseTimeDown": 15,
+          "HysteresisValueUp": 0,
+          "HysteresisValueDown": 1,
+          "IgnoreHysteresisAtLimits": false
+        }
+      },
+      {
+        "Name": "V5 radiator max",
+        "IsHidden": false,
+        "SelectedMixFunction": 0,
+        "SelectedFanCurves": [
+          {
+            "Name": "Radiator curve"
+          },
+          {
+            "Name": "V5 CPU high"
+          },
+          {
+            "Name": "V5 radiator high"
+          },
+          {
+            "Name": "V5 CPU steady"
+          }
+        ]
+      },
+      {
+        "Name": "V5 intake max",
+        "IsHidden": false,
+        "SelectedMixFunction": 0,
+        "SelectedFanCurves": [
+          {
+            "Name": "Intake"
+          },
+          {
+            "Name": "V5 CPU high"
+          },
+          {
+            "Name": "V5 radiator high"
+          },
+          {
+            "Name": "V5 GPU intake"
+          }
+        ]
+      }
+    ],
+    "FanSensors": [
+      {
+        "Identifier": "/lpc/nct6798d/fan/0",
+        "IsHidden": true,
+        "Name": "Fan #1",
+        "NickName": "Fan #1"
+      },
+      {
+        "Identifier": "/lpc/nct6798d/fan/1",
+        "IsHidden": true,
+        "Name": "Fan #2",
+        "NickName": "Fan #2"
+      },
+      {
+        "Identifier": "/lpc/nct6798d/fan/2",
+        "IsHidden": true,
+        "Name": "Fan #3",
+        "NickName": "Fan #3"
+      },
+      {
+        "Identifier": "/lpc/nct6798d/fan/3",
+        "IsHidden": true,
+        "Name": "Fan #4",
+        "NickName": "Fan #4"
+      },
+      {
+        "Identifier": "/lpc/nct6798d/fan/4",
+        "IsHidden": true,
+        "Name": "Fan #5",
+        "NickName": "Fan #5"
+      },
+      {
+        "Identifier": "/lpc/nct6798d/fan/5",
+        "IsHidden": true,
+        "Name": "Fan #6",
+        "NickName": "Fan #6"
+      },
+      {
+        "Identifier": "/lpc/nct6798d/fan/6",
+        "IsHidden": true,
+        "Name": "Fan #7",
+        "NickName": "Fan #7"
+      },
+      {
+        "Identifier": "NVApiWrapper/0-GB203-A/fan/0",
+        "IsHidden": false,
+        "Name": "Fan 1 - NVIDIA GeForce RTX 5070 Ti",
+        "NickName": "Fan 1 - NVIDIA GeForce RTX 5070 Ti"
+      },
+      {
+        "Identifier": "NVApiWrapper/0-GB203-A/fan/1",
+        "IsHidden": false,
+        "Name": "Fan 2 - NVIDIA GeForce RTX 5070 Ti",
+        "NickName": "Fan 2 - NVIDIA GeForce RTX 5070 Ti"
+      }
+    ],
+    "HideCalibration": false,
+    "HideFanSpeedCards": false,
+    "HorizontalUIOrientation": false,
+    "PrimaryColor": "#FF607D8B",
+    "SecondaryColor": "#FFAEEA00",
+    "SelectedTheme": "",
+    "ShowHiddenCards": false,
+    "SyncThemeWithWindows": true,
+    "SyncTrayIconColorWithWindows": true,
+    "TemperatureSensors": [],
+    "TrayIconColor": null,
+    "TrayIcons": []
+  }
+}
